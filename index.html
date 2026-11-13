@@ -514,7 +514,7 @@
     <div class="grp"><div class="gt" title="id 240 — NuclearBomb_Box (Unity commit 28/09/2026). ĐỘ BỀN = số phát bắn: MỖI phát bắn (trúng hay trượt) −1; về 0 thì số nhấp nháy 2 giây rồi NỔ = THUA màn (đi đúng luồng hết đạn). Chỉ thoát khi bom CHẠM MẶT NƯỚC trước lúc nổ. Bom cũng là target: phải hất xuống nước mới thắng. Nhập độ bền ở panel ☢ (chọn bom bằng ✋ Di chuyển). Mass 5, CHỈ 1×1×1.">☢ Nuclear bomb (id 240) — độ bền = số phát bắn</div><div class="swatches" id="pal-nuke"></div></div>
     <div class="grp"><div class="gt" title="id 250 — Shark_Box (Unity commit 29/09/2026). 4 MẶT BÊN có VÙNG CẮN (khung đỏ nét đứt): đạn trúng vùng cắn bị NUỐT MẤT, hộp đứng nguyên chỗ, chỉ bị đẩy 10% lực. Trúng MẶT TRÊN/DƯỚI hoặc RÌA ngoài vùng cắn thì dội như hộp đặc. KHÁC hố đen: cá mập vẫn là target — phải hất nó xuống nước mới thắng. Bị Magma hoá đá thì hết cắn. Mass 5, CHỈ 1×1×1.">🦈 Shark (id 250) 5 — nuốt đạn, không biến mất</div><div class="swatches" id="pal-shark"></div></div>
     <div class="grp"><div class="gt" title="id 300 — Rubber (GDD OBS Object Mechanic 30/10/2026). CHỈ dạng TRỤ (Cylinder), dài 1x–5x, mass 1 ở mọi cỡ. Bắn vào LÕI: triệt tiêu lực viên đạn và dội đạn ngược ra. Bắn vào CẠNH (trên/dưới): đẩy khối đi như bình thường. ⚠ Art TẠM vẽ theo ảnh GDD — chưa có prefab/texture Unity, cập nhật khi dev giao.">🛞 Rubber (id 300) 1 — dội đạn, cạnh trên/dưới đẩy được</div><div class="swatches" id="pal-rubber"></div></div>
-    <div class="grp"><div class="gt" title="id 50–59 — Gỗ màu (GDD OBS Object Mechanic tab Object ID, 06/11/2026): HÌNH DẠNG Y HỆT gỗ vuông id 41 (Go_Box), CHỈ ĐỔI MÀU. Mass 3 như id 41, dài tới 5 trên x/y/z như id 41. ⚠ Art TẠM = texture id 41 nhuộm màu — Unity CHƯA có prefab/đăng ký id 50–59, cập nhật khi dev giao.">🎨 Gỗ màu (id 50–59) 3 — như gỗ vuông 41, chỉ khác màu</div><div class="swatches" id="pal-woodcol"></div></div>
+    <div class="grp"><div class="gt" title="id 50–59 — Gỗ màu Snail_Box (Unity commit 824844296, 10/11/2026): 50 vàng · 51 cam · 52 xanh lá · 53 xanh dương · 54 hồng · 55 đỏ · 56 nâu · 57 trắng · 58 xanh đậm · 59 tím. Mass 3, dài tới 5 trên x/y/z. Art THẬT từ game (block_snail_*.fbx + Snail/tx), cập nhật 13/11/2026.">🎨 Gỗ màu Snail (id 50–59) 3</div><div class="swatches" id="pal-woodcol"></div></div>
     <div class="grp"><div class="gt" title="id 195–198 — khối HALLOWEEN 1×1 (Unity commit &quot;oke halloween&quot;/&quot;them art&quot; 07/10/2026, HalloweenCubeTargetPrefabSetup.cs): 195 Batman = HLW_BatCube_Box · 196 Ghost = HLW_GhostCutie_Box · 197 Cross = HLW_GraveStoneCube_Box (bia mộ thánh giá) · 198 Candy = HLW_StripedCube_Box (sọc kẹo cam-tím). ✅ ĐÃ đăng ký ObjectDataTest: mass 1, CHỈ prefab gốc 1×1×1 (không có biến thể 2x..5z).">🎃 Halloween (id 195–198) 1 — chỉ 1×1×1</div><div class="swatches" id="pal-hlw"></div></div>
     <div class="grp"><div class="gt" title="🪏 mã NỘI BỘ của editor nay là 901, KHÔNG còn 230 (id 230 từ 07/09/2026 là ☢ Nuclear bomb — khối THẬT của game). File xuất KHÔNG đổi: planks[].type vẫn ghi 1. Tấm ván MỎNG: mọi thứ như khối thường (đặt/kéo dài/xoay y hệt), chỉ CHIỀU SÂU (trục Z) bằng 0,25 lần khối 1×1. Nhìn mặt Trước vẫn vuông 1×1, nhìn mặt Bên mới thấy mỏng. Xếp sát nhau được: chỉnh Bước = ¼. GẮN LIỀN với bè: đạn chặn lại nhưng không vỡ, KHÔNG tính vào remain object. Xuất ra mảng RIÊNG planks[] nên cỡ TỰ DO — cao bao nhiêu cũng được, không dính trần 1..5 và không cần prefab biến thể.">🪏 Thanh gỗ (planks[]) — gắn liền bè · cỡ tự do</div><div class="swatches" id="pal-plank"></div>
       <div class="plankAnchorRow" title="Thanh gỗ chỉ dày 0,25 trong ô rộng 1 nên còn chỗ trống theo chiều SÂU (Z). Chọn dán nó vào mép nào của ô. Ở mặt TRÊN nhìn ra là trên/dưới, ở mặt BÊN là trái/phải, ở mặt TRƯỚC thì không thấy (Z là chiều sâu).">
@@ -958,7 +958,7 @@ let three_artLights = null, three_baseLights = null, ART_MAXANISO = 4;
 /* Bat tam thoi khi SINH ICON: cho phep lay texture/mesh that ngay ca luc nguoi dung
    da tat art cho khung 3D. Icon thi luc nao cung dung anh that cho de nhin. */
 let ART_FORCE = false;
-const ART_BUILD = 'a73733ccd854';        // doi moi lan nung lai art -> cache cu tu het han
+const ART_BUILD = 'a73733ccd854s1311';        // doi moi lan nung lai art -> cache cu tu het han
 const artDung = () => ART_ON || ART_FORCE;
 /* Che do art: den sang & phang, day suong mu ra xa (suong mu lam khoi o xa xam xit).
    Tat art: tra lai y nguyen den cu. */
@@ -1291,6 +1291,7 @@ function meshKeyFor(o){
   const e = ART_MESH.id[o.type]; if(!e) return null;
   const L = Math.max(+o.sx||1, +o.sy||1, +o.sz||1);
   let n = Math.max(1, Math.min(5, Math.round(L)));
+  if(n > 1){ const kT = e[n + meshAxisOf(o)]; if(kT) return kT; }   // SNAIL-1311: ho co mesh RIENG theo truc (Snail_Box x/z = FBX _v2)
   while(n > 1 && !e[n]) n--;                 // ho nay khong co bien the dai -> lui dan
   return e[n] || e[1] || null;
 }
@@ -2450,17 +2451,17 @@ const TYPES = {
   9 :{name:'Nón lá',shape:'cone',col:'#308752',mass:1,lab:'▲'},
   41:{name:'Hộp vuông',shape:'box',col:'#9f4c0f',mass:3,lab:'■'},
   42:{name:'Hộp trụ',shape:'cyl',col:'#c64615',mass:3,lab:'⬤'},
-  // 🎨 Gỗ màu 50–59 (06/11/2026, GDD Object ID): y hệt id 41 Go_Box, chỉ khác màu; Unity chưa có prefab
-  50:{name:'Gỗ vàng',shape:'box',col:'#e0b31c',mass:3,lab:'■'},
-  51:{name:'Gỗ cam',shape:'box',col:'#e7741a',mass:3,lab:'■'},
-  52:{name:'Gỗ xanh lá',shape:'box',col:'#36ad24',mass:3,lab:'■'},
-  53:{name:'Gỗ xanh nước biển',shape:'box',col:'#1f72b4',mass:3,lab:'■'},
-  54:{name:'Gỗ hồng',shape:'box',col:'#d2407e',mass:3,lab:'■'},
-  55:{name:'Gỗ đỏ',shape:'box',col:'#b01218',mass:3,lab:'■'},
-  56:{name:'Gỗ nâu',shape:'box',col:'#6e4528',mass:3,lab:'■'},
-  57:{name:'Gỗ xám',shape:'box',col:'#808080',mass:3,lab:'■'},
-  58:{name:'Gỗ ghi',shape:'box',col:'#4a4a4a',mass:3,lab:'■'},
-  59:{name:'Gỗ tím',shape:'box',col:'#7428a2',mass:3,lab:'■'},
+  // 🎨 Gỗ màu 50–59 = Snail_Box (Unity 824844296, 13/11/2026): mesh block_snail (x/z = _v2), màu theo Snail/tx
+  50:{name:'Gỗ vàng',shape:'box',col:'#eb9116',mass:3,lab:'■'},
+  51:{name:'Gỗ cam',shape:'box',col:'#e35802',mass:3,lab:'■'},
+  52:{name:'Gỗ xanh lá',shape:'box',col:'#449c28',mass:3,lab:'■'},
+  53:{name:'Gỗ xanh dương',shape:'box',col:'#3181df',mass:3,lab:'■'},
+  54:{name:'Gỗ hồng',shape:'box',col:'#dd658a',mass:3,lab:'■'},
+  55:{name:'Gỗ đỏ',shape:'box',col:'#cb2c24',mass:3,lab:'■'},
+  56:{name:'Gỗ nâu',shape:'box',col:'#783b1a',mass:3,lab:'■'},
+  57:{name:'Gỗ trắng',shape:'box',col:'#d7dce3',mass:3,lab:'■'},
+  58:{name:'Gỗ xanh đậm',shape:'box',col:'#2e436a',mass:3,lab:'■'},
+  59:{name:'Gỗ tím',shape:'box',col:'#8f4adf',mass:3,lab:'■'},
   21:{name:'Đá vuông',shape:'box',col:'#d9a96b',mass:4.5,lab:'■'},
   22:{name:'Đá trụ',shape:'cyl',col:'#d7a96c',mass:4.5,lab:'⬤'},
   61:{name:'Băng vuông',shape:'box',col:'#2996d9',mass:3,lab:'■'},
