@@ -3306,7 +3306,7 @@ function addAt(hw,vw){
 /* "cả sâu Z" (checkbox allZ) áp cho CẢ Vẽ · Xoá · Di chuyển — LUẬT CHUNG:
    mọi khối nằm dưới con trỏ, XUYÊN HẾT chiều sâu (không phải lật từng lớp).
    Chỉ bật ở mặt có trục sâu = Z (mặt Trước); mặt Trên/Bên vẫn 1 lớp như cũ. */
-const zAll=()=>VIEWS[view].d==='z'&&allZ.checked;
+const zAll=()=>allZ.checked; /* ZALL-0112: mọi mặt quét/xoá/kéo xuyên trục sâu của mặt đó (Trước=Z · Trên=Y · Bên=X) */
 function colAt(hw,vw){ const V=VIEWS[view];   // cột khối theo trục sâu tại điểm (hw,vw), MỌI lớp
   return objects.filter(o=> hw>=fC(o,V.h)-axSize(o,V.h)/2-1e-6 && hw<=fC(o,V.h)+axSize(o,V.h)/2+1e-6
                          && vw>=fC(o,V.v)-axSize(o,V.v)/2-1e-6 && vw<=fC(o,V.v)+axSize(o,V.v)/2+1e-6 ); }
@@ -3933,11 +3933,11 @@ function updateDepthLab(){const V=VIEWS[view]; $('depthLab').textContent=V.dN;  
   const el=$('depthVal'); if(!el)return;
   if(document.activeElement!==el) el.value=fmt(sel[V.d]);   // đang gõ thì đừng ghi đè, không thì con trỏ nhảy
 }
-function updateAxHint(){const V=VIEWS[view];$('axhint').innerHTML=`Ngang <b style="color:#e6ebff">${V.hN}</b> · Dọc <b style="color:#e6ebff">${V.vN}</b><br>Lớp <b style="color:#48d1ff">${V.dN}=${fmt(sel[V.d])}</b> · Bước ${snapStep}`;}
+function updateAxHint(){const V=VIEWS[view];if(!((typeof moving!=='undefined'&&moving&&moving.active)||(typeof painting!=='undefined'&&painting))&&typeof refreshRepSel==='function'&&$('repLayer')&&$('repLayer').checked)refreshRepSel(); /* REPLAYER-0112: đổi lớp/mặt → danh sách Từ khối bám lớp mới */ $('axhint').innerHTML=`Ngang <b style="color:#e6ebff">${V.hN}</b> · Dọc <b style="color:#e6ebff">${V.vN}</b><br>Lớp <b style="color:#48d1ff">${V.dN}=${fmt(sel[V.d])}</b> · Bước ${snapStep}`;}
 
 /* ---------- view/tool/snap ---------- */
 function setView(v,byUser){view=v;['vFront','vTop','vSide'].forEach(id=>$(id).classList.toggle('on',id.slice(1).toLowerCase()===v));
-  $('allZwrap').style.display=VIEWS[v].d==='z'?'flex':'none';clearSel();updateDepthLab();updateAxHint();fitView();
+  $('allZwrap').style.display='flex';{const ic=$('allZwrap').querySelector('.ic');if(ic)ic.textContent=VIEWS[v].dN;} /* ZALL-0112 */ clearSel();updateDepthLab();updateAxHint();fitView();
   if(byUser)camFace(v); syncFog();}   // bấm Trước/Trên/Bên (hoặc phím 4/5/6) → khung 3D xoay theo luôn
 $('vFront').onclick=()=>setView('front',true);$('vTop').onclick=()=>setView('top',true);$('vSide').onclick=()=>setView('side',true);
 function setTool(t){tool=t;if(typeof brushRotUI==='function')brushRotUI();$('tPaint').classList.toggle('on',t==='paint');$('tErase').classList.toggle('on',t==='erase');$('tMove').classList.toggle('on',t==='move');
