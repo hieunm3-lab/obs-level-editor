@@ -321,6 +321,14 @@
   /* ④ o tim khoi */
   #palSearch{position:sticky;top:0;z-index:3;background:var(--panel);margin:0;padding:4px 12px 8px;display:flex;gap:4px;align-items:center}
   #palQ{flex:1 1 auto;min-width:0;padding:5px 8px;font-size:12px}
+  /* SEARCH-0212: danh sách xổ của ô "→ Thành" */
+  #repToList{position:fixed;z-index:9999;display:none;max-height:300px;overflow-y:auto;background:var(--panel2);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);padding:3px}
+  #repToList .it{display:flex;align-items:center;gap:7px;padding:4px 7px;border-radius:5px;cursor:pointer;font-size:12.5px;color:var(--txt);white-space:nowrap}
+  #repToList .it img{width:22px;height:22px;object-fit:contain;flex:0 0 22px}
+  #repToList .it .id{margin-left:auto;color:var(--dim);font-size:11px}
+  #repToList .it.on{background:rgba(120,160,255,.22)}
+  #repToList .it.cur{font-weight:700}
+  #repToList .none{padding:6px 8px;color:#ff7a7a;font-size:12px}
   #palQx{flex:0 0 auto;padding:4px 8px;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--dim)}
   #palEmpty{margin:4px 14px 8px;font-size:11px;color:var(--dim)}
   .sw.palHide,.grp.palHide{display:none!important}
@@ -901,7 +909,7 @@
       </div>
       <div class="row" style="gap:6px;align-items:center">
         <span style="font-size:11px;color:var(--accent2);font-weight:700;flex:0 0 54px">→ Thành</span>
-        <select id="repTo" style="flex:1;padding:6px 8px;font-size:12.5px"></select><img class="pvw" id="pvTo" alt="">
+        <select id="repTo" style="display:none"></select><input id="repToQ" type="text" autocomplete="off" spellcheck="false" placeholder="🔍 Gõ tên / id khối đích" title="Bấm để xổ danh sách · gõ tên (không cần dấu), số id hoặc tên nhóm để lọc · ↑↓ chọn · Enter/bấm chuột = chốt · Esc = thôi" style="flex:1;min-width:0;padding:6px 8px;font-size:12.5px"><img class="pvw" id="pvTo" alt="">
       </div>
       <label class="chk" style="margin:7px 0"><input type="checkbox" id="repAll" checked> Áp dụng cho MỌI bàn</label>
       <label class="chk" style="margin:2px 0 7px" title="Chỉ đổi khối nằm trong LỚP SÂU đang xem (mặt cắt hiện tại) của bàn hiện tại — bỏ qua tuỳ chọn 'mọi bàn'"><input type="checkbox" id="repLayer"> Chỉ mặt cắt (lớp) đang xem</label>
@@ -5458,6 +5466,57 @@ $('btnReplace').onclick=()=>{const fromRaw=$('repFrom').value, from=+fromRaw, to
 $('repLayer').onchange=()=>{$('repAll').disabled=$('repLayer').checked;fillRepFrom(true);refreshRepSel();};
 $('repAll').onchange=()=>{fillRepFrom(true);refreshRepSel();};
 $('repFrom').onchange=refreshRepSel;
+/* 🔍 SEARCH-0212 (user 02/12: "tìm khối để thay rất mất công" → "ô nhập để xổ danh sách thì ở luôn trong phần danh sách"):
+   ô "→ Thành" = ô gõ + danh sách xổ ngay dưới (combobox). Bấm vào ô là xổ đủ danh sách; gõ (không dấu, tên / id / tên nhóm
+   bảng trái, nhiều từ = khớp hết) là lọc tại chỗ; ↑↓ di chuyển, Enter hoặc bấm chuột = chốt, Esc = thôi (giữ khối cũ).
+   <select id="repTo"> vẫn còn (ẩn) làm nguồn dữ liệu: nút Thay, ảnh xem trước, đổi game… đọc/ghi nó như cũ. */
+(function(){
+  const inp=$('repToQ'), sel=$('repTo'); if(!inp||!sel)return;
+  const box=document.createElement('div'); box.id='repToList'; document.body.appendChild(box);
+  const boDau=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+  let nhom=null;
+  const tenNhom=id=>{ if(!nhom){ nhom={};
+      document.querySelectorAll('#left > .grp').forEach(g=>{ const gt=g.querySelector('.gt'), t=gt?gt.textContent:'';
+        g.querySelectorAll('.sw[data-t]').forEach(sw=>{ nhom[sw.dataset.t]=(nhom[sw.dataset.t]||'')+' '+t+' '+(sw.title||''); }); }); }
+    return nhom[id]||''; };
+  const nhan=()=>{ const o=sel.options[sel.selectedIndex]; return o?o.textContent:''; };
+  const hienChon=()=>{ if(document.activeElement!==inp) inp.value=nhan(); };
+  let ds=[], hl=0, mo=false;
+  function veLai(){ const tu=boDau(inp.value.trim()).split(/\s+/).filter(Boolean);
+    ds=[...sel.options].filter(op=>{ const id=op.value; if(!tu.length)return true;
+      const ty=TYPES[+id], txt=boDau((ty?ty.name:'')+' '+tenNhom(id)+' '+op.textContent);
+      return tu.every(w=>/^\d+$/.test(w)?String(id).indexOf(w)===0:txt.indexOf(w)>=0); });
+    if(hl>=ds.length)hl=0;
+    const ic=id=>{ const u=(typeof ART_ICON!=='undefined')&&ART_ICON.get(+id); return u?'<img src="'+u+'" alt="">':'<span style="width:22px;flex:0 0 22px"></span>'; };
+    box.innerHTML=ds.length?ds.map((op,i)=>{ const ty=TYPES[+op.value];
+        return '<div class="it'+(i===hl?' on':'')+(op.value===sel.value?' cur':'')+'" data-v="'+op.value+'">'+ic(op.value)+'<span>'+(ty?ty.name:op.textContent)+'</span><span class="id">'+op.value+'</span></div>'; }).join('')
+      :'<div class="none">Không có khối nào khớp "'+inp.value.trim()+'"</div>';
+    const on=box.querySelector('.it.on'); if(on)on.scrollIntoView({block:'nearest'}); }
+  function dat(){ const r=inp.getBoundingClientRect(), duoi=innerHeight-r.bottom-8;
+    box.style.left=r.left+'px'; box.style.width=Math.max(r.width,230)+'px';
+    if(duoi<160&&r.top>duoi){ box.style.top=''; box.style.bottom=(innerHeight-r.top+3)+'px'; box.style.maxHeight=Math.min(300,r.top-10)+'px'; }
+    else { box.style.bottom=''; box.style.top=(r.bottom+3)+'px'; box.style.maxHeight=Math.min(300,duoi)+'px'; } }
+  function moDs(){ if(!mo){ mo=true; nhom=null; hl=Math.max(0,ds.indexOf(sel.options[sel.selectedIndex])); } veLai(); dat(); box.style.display='block'; }
+  function dong(){ mo=false; box.style.display='none'; }
+  function chot(v){ if(v!=null&&v!==sel.value){ sel.value=v; sel.dispatchEvent(new Event('change')); } dong(); inp.blur(); inp.value=nhan(); }
+  inp.addEventListener('focus',()=>{ inp.value=''; hl=0; moDs();
+    const i=ds.findIndex(op=>op.value===sel.value); if(i>=0){ hl=i; veLai(); } });
+  inp.addEventListener('input',()=>{ hl=0; moDs(); });
+  inp.addEventListener('blur',()=>{ setTimeout(()=>{ if(document.activeElement!==inp){ dong(); inp.value=nhan(); } },120); });
+  inp.addEventListener('keydown',e=>{ e.stopPropagation();                         // gõ chữ không ăn nhầm phím tắt editor
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!mo)moDs(); if(!ds.length)return;
+      hl=(hl+(e.key==='ArrowDown'?1:-1)+ds.length)%ds.length; veLai(); }
+    else if(e.key==='Enter'){ e.preventDefault(); chot(ds[hl]?ds[hl].value:null); }
+    else if(e.key==='Escape'){ e.preventDefault(); dong(); inp.blur(); inp.value=nhan(); } });
+  box.addEventListener('mousedown',e=>{ e.preventDefault(); const it=e.target.closest('.it'); if(it)chot(it.dataset.v); });   // mousedown: chốt trước khi ô gõ mất focus
+  box.addEventListener('mousemove',e=>{ const it=e.target.closest('.it'); if(!it)return; const i=ds.findIndex(op=>op.value===it.dataset.v);
+    if(i>=0&&i!==hl){ box.querySelectorAll('.it.on').forEach(x=>x.classList.remove('on')); it.classList.add('on'); hl=i; } });
+  addEventListener('resize',()=>{ if(mo)dat(); });
+  document.addEventListener('scroll',()=>{ if(mo)dat(); },true);                   // bảng phải cuộn → danh sách bám theo ô
+  sel.addEventListener('change',hienChon);
+  const _fs=fillRepSelects; fillRepSelects=function(){ nhom=null; const r=_fs.apply(this,arguments); hienChon(); return r; };
+  hienChon();
+})();
 /* ══════════ ✂️ TÁCH KHỐI DÀI → 1×1×1 (user yêu cầu 2026-08-26) ══════════
    Là phép NGƯỢC của `meshBars` (Thư viện hình gộp ô 1×1×1 thành thanh dài).
    ⭐ VÌ SAO PHẢI XOAY OFFSET THEO `rot` chứ không cộng thẳng theo trục dữ liệu:
