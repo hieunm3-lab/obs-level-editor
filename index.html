@@ -485,6 +485,7 @@
   #lgPop .lgfoot button{padding:5px 10px;border-radius:6px;border:1px solid var(--accent2);background:var(--accent2);color:#0b0d17;font-weight:700;cursor:pointer;white-space:nowrap}
   #lgPop .lgfoot button:disabled{opacity:.4;cursor:default}
   #lgDir{margin-left:auto;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body:not([data-game="vh"]) #enPanel{display:none}
 </style>
 </head>
 <body>
@@ -497,6 +498,7 @@
       <select id="gmSel" style="flex:1;min-width:0" title="Hai game dùng CHUNG engine nhưng bộ id khối KHÁC NHAU (ObjectDataTest.asset mỗi bên một bản). Đổi ở đây thì bảng màu, khối lượng, trần độ dài và panel 'Soát lỗi game' đổi theo — định dạng file xuất KHÔNG đổi.">
         <option value="obs">🧱 Ocean Block Shoot</option>
         <option value="vs">⛰️ Valley Smash</option>
+        <option value="vh">👹 Villain Hunt</option>
       </select>
     </div>
     <div class="row" style="margin:0 12px 8px;gap:6px;align-items:center">
@@ -521,6 +523,7 @@
     <div class="grp"><div class="gt" title="id 220-221 — ✅ đã có trong ObjectDataTest.asset (bản 21/08/2026). mass 4 (nặng hơn hộp gỗ 41/42 = 3)">🪵 Gỗ mới (id 220-221) 4</div><div class="swatches" id="pal-wood2"></div></div>
     <div class="grp"><div class="gt" title="id 240 — NuclearBomb_Box (Unity commit 28/09/2026). ĐỘ BỀN = số phát bắn: MỖI phát bắn (trúng hay trượt) −1; về 0 thì số nhấp nháy 2 giây rồi NỔ = THUA màn (đi đúng luồng hết đạn). Chỉ thoát khi bom CHẠM MẶT NƯỚC trước lúc nổ. Bom cũng là target: phải hất xuống nước mới thắng. Nhập độ bền ở panel ☢ (chọn bom bằng ✋ Di chuyển). Mass 5, CHỈ 1×1×1.">☢ Nuclear bomb (id 240) — độ bền = số phát bắn</div><div class="swatches" id="pal-nuke"></div></div>
     <div class="grp"><div class="gt" title="id 250 — Shark_Box (Unity commit 29/09/2026). 4 MẶT BÊN có VÙNG CẮN (khung đỏ nét đứt): đạn trúng vùng cắn bị NUỐT MẤT, hộp đứng nguyên chỗ, chỉ bị đẩy 10% lực. Trúng MẶT TRÊN/DƯỚI hoặc RÌA ngoài vùng cắn thì dội như hộp đặc. KHÁC hố đen: cá mập vẫn là target — phải hất nó xuống nước mới thắng. Bị Magma hoá đá thì hết cắn. Mass 5, CHỈ 1×1×1.">🦈 Shark (id 250) 5 — nuốt đạn, không biến mất</div><div class="swatches" id="pal-shark"></div></div>
+    <div class="grp"><div class="gt" title="id 400-403 — QUÁI Villain Hunt (Chaos Crew) · prefab Assets/_ChaosCrewRef/Prefabs/Enemy_Soldier|Goblin|Zombie|Skeleton.prefab · mass 1.5 · CHỈ 1×1×1. Chỉ hiện khi chọn game 👹 Villain Hunt. Đặt đứng trên sàn: y = mặt sàn + 0.5. Đường đi vẽ ở panel 🚶 Đường đi quái (metadata {&quot;path&quot;:[x,y,z,…],&quot;loop&quot;:1,&quot;wait&quot;:-1}).">👹 Quái Villain Hunt (id 400-403) 1.5</div><div class="swatches" id="pal-enemy"></div></div>
     <div class="grp"><div class="gt" title="id 300 — Rubber (GDD OBS Object Mechanic 30/10/2026). CHỈ dạng TRỤ (Cylinder), dài 1x–5x, mass 1 ở mọi cỡ. Bắn vào LÕI: triệt tiêu lực viên đạn và dội đạn ngược ra. Bắn vào CẠNH (trên/dưới): đẩy khối đi như bình thường. ⚠ Art TẠM vẽ theo ảnh GDD — chưa có prefab/texture Unity, cập nhật khi dev giao.">🛞 Rubber (id 300) 1 — dội đạn, cạnh trên/dưới đẩy được</div><div class="swatches" id="pal-rubber"></div></div>
     <div class="grp"><div class="gt" title="id 50–59 — Gỗ màu Snail_Box (Unity commit 824844296, 10/11/2026): 50 vàng · 51 cam · 52 xanh lá · 53 xanh dương · 54 hồng · 55 đỏ · 56 nâu · 57 trắng · 58 xanh đậm · 59 tím. Mass 3, dài tới 5 trên x/y/z. Art THẬT từ game (block_snail_*.fbx + Snail/tx), cập nhật 13/11/2026.">🎨 Gỗ màu Snail (id 50–59) 3</div><div class="swatches" id="pal-woodcol"></div></div>
     <div class="grp"><div class="gt" title="id 195–198 — khối HALLOWEEN 1×1 (Unity commit &quot;oke halloween&quot;/&quot;them art&quot; 07/10/2026, HalloweenCubeTargetPrefabSetup.cs): 195 Batman = HLW_BatCube_Box · 196 Ghost = HLW_GhostCutie_Box · 197 Cross = HLW_GraveStoneCube_Box (bia mộ thánh giá) · 198 Candy = HLW_StripedCube_Box (sọc kẹo cam-tím). ✅ ĐÃ đăng ký ObjectDataTest: mass 1, CHỈ prefab gốc 1×1×1 (không có biến thể 2x..5z).">🎃 Halloween (id 195–198) 1 — chỉ 1×1×1</div><div class="swatches" id="pal-hlw"></div></div>
@@ -834,6 +837,25 @@
         </div>
         <div class="helptx" style="font-size:10px;color:var(--dim);line-height:1.5;margin-bottom:4px">Theo <b>NuclearBombTarget.cs</b>: bom nghe sự kiện ON_SHOOT của pháo nên bắn đi đâu cũng trừ. Về 0 thì số nhấp nháy nhanh dần trong 2 giây rồi nổ = thua theo đúng luồng hết đạn (popup Continue). Bom chạm MẶT NƯỚC trước lúc nổ là tắt ngòi hẳn. Bom cũng là một target nên phải hất nó xuống nước mới thắng. Level không ghi metadata thì game dùng 5.</div>
         <div id="nkInfo" style="font-size:10.5px;color:var(--dim)"></div>
+      </div>
+    </div>
+    <div class="field" id="enPanel" style="border:1px solid #ff8fb1;border-radius:8px;padding:9px;background:rgba(255,143,177,.06)">
+      <label style="color:#ff8fb1;margin-bottom:6px">🚶 Đường đi quái (Villain Hunt)</label>
+      <div id="enNone" style="font-size:10.5px;color:var(--dim)">Chọn <b>1 con quái</b> 🪖👺🧟💀 (✋ Di chuyển) để xếp đường đi. Không có đường = quái tự đi lang thang ngẫu nhiên.</div>
+      <div id="enBody" style="display:none">
+        <div class="row" style="gap:5px;margin-bottom:5px;flex-wrap:wrap">
+          <button class="btn" id="enDraw" title="Bật rồi bấm lên MẶT TRÊN khối / nền bè trong view 3D để thêm điểm. Bấm lại (hoặc Esc) để tắt.">✏️ Vẽ đường (3D)</button>
+          <button class="btn ghost" id="enUndoPt" title="Xoá điểm cuối">↶ Điểm cuối</button>
+          <button class="btn ghost" id="enClear" title="Xoá cả đường — quái về đi ngẫu nhiên">🗑 Xoá đường</button>
+        </div>
+        <div class="row" style="gap:6px;align-items:center;margin-bottom:5px;font-size:11px">
+          <label style="display:flex;gap:4px;align-items:center;margin:0"><input type="radio" name="enLoop" id="enLoop1" value="1"> Vòng lặp</label>
+          <label style="display:flex;gap:4px;align-items:center;margin:0"><input type="radio" name="enLoop" id="enLoop0" value="0"> Đi đi về về</label>
+          <span style="margin-left:auto">Nghỉ</span><input type="number" id="enWait" step="0.1" style="width:58px;padding:3px 5px" title="Giây đứng nghỉ ở mỗi điểm. Âm (-1) = nghỉ ngẫu nhiên như lúc đi lang thang.">s
+        </div>
+        <div id="enList" style="font-size:10.5px;max-height:180px;overflow:auto;margin-bottom:4px"></div>
+        <div class="helptx" style="font-size:10px;color:var(--dim);line-height:1.5">Đoạn <b style="color:#7ee081">xanh</b> = đi bộ · <b style="color:#ffa040">cam</b> = nhảy (lên ≤1.25, xuống ≤3, xa ≤2.6 ô) · <b style="color:#ff5a6e">đỏ</b> = quá sức, game sẽ bỏ qua điểm đó. Nét đứt = từ chỗ quái đứng tới điểm gần nhất. Bị bắn văng thì quái tự tìm lại điểm gần nhất rồi đi tiếp.</div>
+        <div id="enInfo" style="font-size:10.5px;color:var(--dim)"></div>
       </div>
     </div>
     <div class="field" id="impPanel" style="border:1px solid #7ee081;border-radius:8px;padding:9px;background:rgba(126,224,129,.06)">
@@ -2594,6 +2616,11 @@ const TYPES = {
   // SharkTarget.cs: 4 mặt bên có VÙNG CẮN — đạn trúng là bị nuốt, hộp KHÔNG biến mất, chỉ nhận 10% lực đẩy.
   // Mặt trên/dưới + rìa ngoài vùng cắn: dội như hộp đặc. Là TARGET thường (khác hố đen) ⇒ phải rơi xuống nước.
   250:{name:'Shark (cá mập)', shape:'box',col:'#4f6f8f',mass:5,  lab:'🦈', shark:true},
+  // ── 👹 QUÁI Villain Hunt / Chaos Crew — id 400-403 (EnemyTarget.cs). metadata {"path":[x,y,z,…],"loop":1,"wait":-1} = đường đi ──
+  400:{name:'Quái Soldier',  shape:'box',col:'#8a6d3b',mass:1.5, lab:'🪖', enemy:true},
+  401:{name:'Quái Goblin',   shape:'box',col:'#5cb85c',mass:1.5, lab:'👺', enemy:true},
+  402:{name:'Quái Zombie',   shape:'box',col:'#7fa07a',mass:1.5, lab:'🧟', enemy:true},
+  403:{name:'Quái Skeleton', shape:'box',col:'#d9d4c3',mass:1.5, lab:'💀', enemy:true},
   // ── 🛞 RUBBER — id 300 (GDD OBS Object Mechanic, user giao 30/10/2026) ───────────────────────
   // CHỈ Cylinder, dài 1x..5x, mass 1 ở MỌI cỡ (sheet: Mass 1x..5x = 1). Lõi dội đạn (triệt lực), cạnh trên/dưới đẩy được.
   // ⚠ Art TẠM (mesh trụ tự dựng + texture vẽ theo ảnh GDD, nối cuối art.js) — chưa có prefab/texture Unity, thay khi dev giao. id 300 trước là lâu đài (đã gỡ 24/08) — nay thuộc Rubber.
@@ -2650,7 +2677,7 @@ const TYPES = {
   //   → mã trong editor dời sang 900. File xuất KHÔNG đổi: crates[].type vẫn ghi 190 (CRATE_EXPORT_T).
   900:{name:'Hòm (Crate)',shape:'box',col:'#c8862f',mass:0,lab:'📦',crate:true},
 };
-const PAL={'pal-can':[1,2,3,4,5,6,7,8,9],'pal-box':[41,42],'pal-stone':[21,22],'pal-ice':[61,62],'pal-jar':[11,12,13,14,15,16],'pal-chum':[100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121],'pal-mut':[260,261,262,263,264,265,270,271,194,273,274,275,280,281,193,283,284,285,191,190,290,192],'pal-sp':[31],'pal-new':[130,140,150,160,170,180,900],'pal-bstone':[200,201],'pal-drum':[210,211,212,213,214,215],'pal-wood2':[220,221],'pal-nuke':[240],'pal-shark':[250],'pal-rubber':[300],'pal-woodcol':[50,51,52,53,54,55,56,57,58,59],'pal-hlw':[195,196,197,198],'pal-plank':[901]};
+const PAL={'pal-can':[1,2,3,4,5,6,7,8,9],'pal-box':[41,42],'pal-stone':[21,22],'pal-ice':[61,62],'pal-jar':[11,12,13,14,15,16],'pal-chum':[100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121],'pal-mut':[260,261,262,263,264,265,270,271,194,273,274,275,280,281,193,283,284,285,191,190,290,192],'pal-sp':[31],'pal-new':[130,140,150,160,170,180,900],'pal-bstone':[200,201],'pal-drum':[210,211,212,213,214,215],'pal-wood2':[220,221],'pal-nuke':[240],'pal-shark':[250],'pal-enemy':[],'pal-rubber':[300],'pal-woodcol':[50,51,52,53,54,55,56,57,58,59],'pal-hlw':[195,196,197,198],'pal-plank':[901]};
 /* ============================================================
    PREFAB VARIANT CÓ THẬT TRONG GAME  →  cỡ dài tối đa mỗi id
    (verify `ObjectDataTest.asset` 2026-08-10; đọc kèm TargetController.cs:160-190)
@@ -2806,7 +2833,7 @@ const GAMES={
     /* nhóm nào rỗng thì buildPalette ẩn luôn cả khối .grp */
     pal:{'pal-can':[1,2,3],'pal-box':[41,42],'pal-stone':[21,22],'pal-ice':[61,62],
          'pal-jar':[11,12,13,14,15,220,221,222,223,224,225,226,227,229,230,231,232,233,235,236,237,238],'pal-chum':[],'pal-mut':[],'pal-sp':[],
-         'pal-new':[],'pal-bstone':[],'pal-drum':[],'pal-wood2':[],'pal-nuke':[],'pal-shark':[],'pal-rubber':[],'pal-woodcol':[],'pal-hlw':[],'pal-plank':[]},
+         'pal-new':[],'pal-bstone':[],'pal-drum':[],'pal-wood2':[],'pal-nuke':[],'pal-shark':[],'pal-rubber':[],'pal-woodcol':[],'pal-hlw':[],'pal-enemy':[],'pal-plank':[]},
     gt:{'pal-stone':['Đá (Stone) 5.14','id 21/22 = Da_Box / Da_Cylinder — texture Rock_* riêng của Valley Smash. mass asset 5.14 (remote config có thể ghi đè).'],
         'pal-ice':['Băng (Ice) 3.3','id 61/62 = Bang_Box / Bang_Cylinder. mass asset 3.3 (remote config có thể ghi đè).'],
         'pal-can':['Lon cá (texture mới) 1.16','id 1 trụ · 2 nón · 3 vuông — prefab HopCa_Cylinder / Xo_Cone / HopCa_Box, mesh mới BS_FishCan-* trong 001.MATTerial/OBS2/3_Metal. Nón (id 2) CHỈ dùng được cỡ 1×1×1.'],
@@ -2823,6 +2850,13 @@ const GAMES={
          'g':11,'r':12,'y':13,'b':11,'p':15,'u':14,'o':13,'G':42},
     axlen:{},
   },
+  /* 👹 VILLAIN HUNT (ENEMYPATH-1612) — mode mới của Ocean Block Shoot (nhánh GD-Angry-Bird-Mode, thư mục
+     Assets/_BaseCode/Modules/VillainHunt/Resources/VillainHuntLevels). Y HỆT Ocean Block Shoot + thêm 4 QUÁI
+     id 400-403 (EnemyTarget.cs). Quái + panel 🚶 Đường đi CHỈ hiện ở game này; ở 🧱 OBS id 400-403 vẫn
+     "chưa đăng ký" ⇒ level gốc không bị lẫn quái. */
+  vh :{ title:'👹 Villain Hunt', sub:'Level Editor 2D · OBS + quái 400-403', crate:true,
+    pal:Object.assign(JSON.parse(JSON.stringify(PAL_BASE)),{'pal-enemy':[400,401,402,403]}),
+    maxlen:Object.assign({},MAXLEN_BASE,{400:1,401:1,402:1,403:1}) },
 };
 
 let GAME='obs';
@@ -3512,6 +3546,92 @@ $('nkShots').addEventListener('change',()=>{ const nk=selObjs.filter(isNuke); if
   hint('☢ Độ bền '+v+' cho '+nk.length+' bom — bắn '+v+' phát là nổ (thua), trừ khi bom đã chạm nước.'); });
 fMove.addEventListener('change',()=>nukeRefresh(true));
 /* ============================================================================
+   🚶 ĐƯỜNG ĐI QUÁI Villain Hunt (id 400-403) — 16/12/2026
+   Ghi vào metadata của quái: {"path":[x,y,z, x,y,z,…],"loop":1,"wait":-1}
+   (EnemyTarget.ApplyMetadata → EnemyPatrol.SetPath). Toạ độ CÙNG HỆ với pos của khối (local bè),
+   y = mặt sàn + 0.5 (nền bè → 0.5). loop 1 = vòng lặp, 0 = đi đi về về; wait < 0 = nghỉ ngẫu nhiên.
+   ============================================================================ */
+var EN_STEP=1.25, EN_DROP=3, EN_JUMP=2.6, enDrawOn=false;
+function isEnemy(o){ return !!(o&&TYPES[o.type]&&TYPES[o.type].enemy); }
+function enGet(o){ const d=mdParse(o)||{}; const a=Array.isArray(d.path)?d.path:[], pts=[];
+  for(let i=0;i+2<a.length;i+=3)pts.push({x:+a[i],y:+a[i+1],z:+a[i+2]});
+  return {pts, loop:d.loop==null?1:(+d.loop?1:0), wait:d.wait==null?-1:+d.wait}; }
+function enSet(o,pts,loop,wait){ const d=mdParse(o)||{};
+  if(pts.length){ d.path=[].concat(...pts.map(p=>[+p.x.toFixed(3),+p.y.toFixed(3),+p.z.toFixed(3)])); d.loop=loop?1:0; d.wait=+(+wait).toFixed(2); }
+  else { delete d.path; delete d.loop; delete d.wait; }
+  const k=Object.keys(d); if(k.length)o.md=JSON.stringify(d); else delete o.md; }
+// loại đoạn a→b: 'walk' | 'jump' | 'bad' (theo EnemyPatrol.StartPathLeg/PathJump)
+function enSeg(a,b){ const dh=b.y-a.y, fl=Math.hypot(b.x-a.x,b.z-a.z);
+  if(Math.abs(dh)<0.35)return 'walk';
+  return (dh<=EN_STEP+0.1&&dh>=-EN_DROP&&fl<=EN_JUMP)?'jump':'bad'; }
+function enSel(){ const en=selObjs.filter(isEnemy); return en.length===1?en[0]:null; }
+var _enSig=null;
+function enemyPathRefresh(force){ const body=$('enBody'); if(!body)return;
+  const o=enSel(), sig=o?((o.md||'')+'|'+enDrawOn):'';
+  if(!force&&sig===_enSig)return; _enSig=sig;
+  body.style.display=o?'block':'none'; $('enNone').style.display=o?'none':'block';
+  $('enDraw').classList.toggle('on',enDrawOn); $('enDraw').textContent=enDrawOn?'⏹ Đang vẽ — bấm để dừng':'✏️ Vẽ đường (3D)';
+  if(!o){ if(enDrawOn)enDrawOn=false; return; }
+  const g=enGet(o); $('enLoop1').checked=!!g.loop; $('enLoop0').checked=!g.loop;
+  if(document.activeElement!==$('enWait'))$('enWait').value=g.wait;
+  const P=g.pts; let bad=0;
+  $('enList').innerHTML=P.length?P.map((p,i)=>{ const prev=i?P[i-1]:null, k=prev?enSeg(prev,p):'', c=k==='bad'?'#ff5a6e':k==='jump'?'#ffa040':'#7ee081'; if(k==='bad')bad++;
+    return '<div style="display:flex;gap:4px;align-items:center;margin:1px 0"><b style="width:18px;color:'+c+'">'+(i+1)+'</b>'
+      +['x','y','z'].map(a=>'<input type="number" step="0.5" data-i="'+i+'" data-a="'+a+'" value="'+p[a]+'" style="width:52px;padding:2px 4px">').join('')
+      +'<button class="btn ghost" data-up="'+i+'" style="padding:1px 5px" title="Lên">▲</button><button class="btn ghost" data-del="'+i+'" style="padding:1px 5px" title="Xoá điểm">✕</button></div>'; }).join('')
+    :'<span style="color:var(--dim)">Chưa có điểm — bật ✏️ Vẽ đường rồi bấm lên khối trong 3D.</span>';
+  if(P.length>1&&g.loop&&enSeg(P[P.length-1],P[0])==='bad')bad++;
+  $('enInfo').innerHTML='Quái đứng ('+o.px+', '+o.py+', '+o.pz+') · '+P.length+' điểm'+(bad?'<br><span style="color:#ff7a1a">⚠ '+bad+' đoạn quá sức (đỏ) — quái sẽ bỏ qua điểm đó</span>':'')
+    +(P.length===1?'<br><span style="color:var(--dim)">1 điểm = quái đi tới đó rồi đứng gác.</span>':''); }
+function enEdit(fn){ const o=enSel(); if(!o)return; const g=enGet(o); pushHistory(); fn(g); enSet(o,g.pts,g.loop,g.wait);
+  enemyPathRefresh(true); draw(); updateStats(); sync3D(); }
+$('enDraw').onclick=()=>{ if(!enSel())return; enDrawOn=!enDrawOn;
+  if(enDrawOn&&!show3d)toggle3D();
+  enemyPathRefresh(true); hint(enDrawOn?'🚶 Bấm lên MẶT TRÊN khối hoặc nền bè trong 3D để thêm điểm đường đi. Esc / bấm nút để dừng.':'Đã dừng vẽ đường.'); };
+$('enUndoPt').onclick=()=>enEdit(g=>g.pts.pop());
+$('enClear').onclick=()=>enEdit(g=>{ g.pts.length=0; });
+$('enLoop1').onchange=()=>enEdit(g=>g.loop=1);
+$('enLoop0').onchange=()=>enEdit(g=>g.loop=0);
+$('enWait').addEventListener('change',()=>{ const v=+$('enWait').value; if(!isFinite(v))return enemyPathRefresh(true); enEdit(g=>g.wait=v); });
+$('enList').addEventListener('change',e=>{ const t=e.target; if(t.dataset.i==null)return; const v=+t.value; if(!isFinite(v))return enemyPathRefresh(true);
+  enEdit(g=>{ g.pts[+t.dataset.i][t.dataset.a]=v; }); });
+$('enList').addEventListener('click',e=>{ const t=e.target;
+  if(t.dataset.del!=null)enEdit(g=>g.pts.splice(+t.dataset.del,1));
+  else if(t.dataset.up!=null&&+t.dataset.up>0)enEdit(g=>{ const i=+t.dataset.up; [g.pts[i-1],g.pts[i]]=[g.pts[i],g.pts[i-1]]; }); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&enDrawOn){ enDrawOn=false; enemyPathRefresh(true); hint('Đã dừng vẽ đường.'); } });
+// 3D: bấm trúng khối/nền → điểm đường (toạ độ local bè, y = mặt trên + 0.5)
+function enClick3(canvas,cam,e){ const o=enSel(); if(!o){ enDrawOn=false; enemyPathRefresh(true); return; }
+  const h=ray3(canvas,cam,e); if(!h)return;
+  const tiE=tables.findIndex(t=>t.objs.includes(o));
+  if(h.ud.ti!==tiE){ hint('⚠ Điểm phải nằm trên CÙNG bè với con quái.'); return; }
+  const tg=tgOf(h.ud.ti), lp=tg.worldToLocal(h.p.clone()), cx=tg.userData.cxo||0, cz=tg.userData.czo||0;
+  let y=0.5, x=snapV(lp.x+cx), z=snapV(lp.z+cz);
+  if(h.ud.obj){ const b=h.ud.obj; if(b===o){ hint('Bấm lên khối/nền, không bấm vào chính con quái.'); return; }
+    y=+(b.py+b.sy/2+0.5).toFixed(3); }
+  enEdit(g=>g.pts.push({x,y,z})); hint('🚶 Thêm điểm '+enGet(o).pts.length+' ('+x+', '+y+', '+z+')'); }
+// vẽ đường mọi quái trong 3D (con đang chọn đậm, con khác mờ)
+function enDraw3(){ if(!three)return; const col={walk:0x7ee081,jump:0xffa040,bad:0xff5a6e};
+  tables.forEach((t,ti)=>{ const tg=tgOf(ti); if(!tg)return; const cx=tg.userData.cxo||0, cz=tg.userData.czo||0;
+    for(const o of t.objs){ if(!isEnemy(o)||!o.md)continue; const g=enGet(o); if(!g.pts.length)continue;
+      const on=selObjs.includes(o), V=p=>new THREE.Vector3(p.x-cx,p.y,p.z-cz);
+      const segs=[]; const st={x:o.px,y:o.py,z:o.pz};
+      let ni=0,bd=1e9; g.pts.forEach((p,i)=>{ const d=Math.hypot(p.x-st.x,p.y-st.y,p.z-st.z); if(d<bd){bd=d;ni=i;} });
+      segs.push([st,g.pts[ni],'dash']);
+      for(let i=1;i<g.pts.length;i++)segs.push([g.pts[i-1],g.pts[i],enSeg(g.pts[i-1],g.pts[i])]);
+      if(g.loop&&g.pts.length>2)segs.push([g.pts[g.pts.length-1],g.pts[0],enSeg(g.pts[g.pts.length-1],g.pts[0])]);
+      for(const [a,b,k] of segs){
+        const A=V(a),B=V(b), pts=[A];
+        if(k==='jump'||k==='bad'){ const m=A.clone().lerp(B,0.5); m.y=Math.max(A.y,B.y)+0.5; pts.push(m); }
+        pts.push(B);
+        const geo=new THREE.BufferGeometry().setFromPoints(pts);
+        const mat=k==='dash'?new THREE.LineDashedMaterial({color:0xff8fb1,dashSize:0.25,gapSize:0.18,transparent:true,opacity:on?0.95:0.4,depthTest:false})
+                            :new THREE.LineBasicMaterial({color:col[k],transparent:true,opacity:on?1:0.4,depthTest:false});
+        three.tmp.push(geo,mat); const ln=new THREE.Line(geo,mat); if(k==='dash')ln.computeLineDistances();
+        ln.renderOrder=999; ln.raycast=()=>{}; tg.add(ln); }
+      g.pts.forEach((p,i)=>{ const geo=new THREE.SphereGeometry(on?0.16:0.11,10,8), mat=new THREE.MeshBasicMaterial({color:i===0?0xffffff:0xff8fb1,transparent:true,opacity:on?1:0.5,depthTest:false});
+        three.tmp.push(geo,mat); const m=new THREE.Mesh(geo,mat); m.position.copy(V(p)); m.renderOrder=1000; m.raycast=()=>{}; tg.add(m); });
+    } }); }
+/* ============================================================================
    🦈 SHARK — id 250 · VÙNG CẮN trên 4 mặt bên (đối chiếu SharkTarget.cs, commit 29/09/2026)
    ----------------------------------------------------------------------------
    Game: mặt bị trúng = trục trội của pháp tuyến (local). Mặt trên/dưới (Y) KHÔNG có vùng cắn.
@@ -3725,6 +3845,7 @@ function draw(){
     ctx.fillRect(tl.x,tl.y,br.x-tl.x,br.y-tl.y);ctx.strokeRect(tl.x,tl.y,br.x-tl.x,br.y-tl.y);ctx.setLineDash([]);ctx.restore();}
   refreshObjBox();   // panel khối đang chọn — tự bỏ qua nếu không có gì đổi (QOL-2909)
   if(_crSel!==selCrate()){ _crSel=selCrate(); crateRefresh(); }   // đổi khối đang chọn → panel 📦 bám theo
+  if(typeof enemyPathRefresh==='function')enemyPathRefresh();
   nukeRefresh();                                    // panel ☢ bám theo bom đang chọn (tự bỏ qua nếu không đổi)
   drawBlockers(V);
   if(mini.on)mini.dirty=true;                       // preview 3D góc phải bám theo mọi thay đổi ở 2D
@@ -6602,6 +6723,7 @@ function build3D(refit){
     // tâm nền bàn: bám cụm vật (mặc định) hoặc do user dịch tự do (bỏ tick "tự căn giữa")
     const freeT=!ctrOn(t), dckX=freeT?(+t.deckX||0):(b?b.xc:0), dckZ=freeT?(+t.deckZ||0):null;
     const cxo = yawed?dckX:0, czo = yawed?(freeT?(+t.deckZ||0):(b?b.zc:0)):0;
+    tg.userData.cxo=cxo; tg.userData.czo=czo;             // 🚶 đường đi quái đổi local bè ↔ 3D
     // deck = ĐÚNG dim khi export & khớp deck 2D (KHÔNG padding +1.2 → không "lòi ra"): rộng=dim.x, sâu=dim.y, tâm-Z=dim.z, tâm-X=tâm cụm vật
     const dm=(t.dimAuto||!t.dim)?(b?{x:b.w,y:b.dep,z:b.zc}:{x:4,y:4,z:0}):{x:+t.dim.x,y:+t.dim.y,z:+t.dim.z};
     if(dckZ!=null)dm.z=dckZ;
@@ -6719,6 +6841,7 @@ function build3D(refit){
     gx0=Math.min(gx0,x-L/2);gx1=Math.max(gx1,x+L/2);gz0=Math.min(gz0,z);gz1=Math.max(gz1,z);
     tx0=Math.min(tx0,x-L/2);tx1=Math.max(tx1,x+L/2);tz0=Math.min(tz0,z);tz1=Math.max(tz1,z);ty=Math.max(ty,y+L/2);
   });
+  if(typeof enDraw3==='function')enDraw3();                      // 🚶 đường đi quái
   ropeVe(grp);                                                   // 🪢 day noi sang stage ben canh
   if(gx0>gx1){gx0=gz0=-4;gx1=gz1=4;}
   // tâm ngắm Y: level thường trần 5 (như cũ); THÁP CAO (>12) thì ngắm giữa thân, không thì đỉnh tháp lọt ra ngoài khung 3D
@@ -7171,6 +7294,7 @@ function bind3DEdit(canvas,getCam){
       if(hr&&hr.ud.deck&&!hr.ud.obj) startDeckDrag(hr.ud.ti,canvas,getCam,e);
       return; }
     if(e.button!==0)return;
+    if(enDrawOn&&GAME==='vh'&&!e.ctrlKey&&!e.altKey){ enClick3(canvas,getCam(),e); return; }   // 🚶 vẽ đường đi quái
     const mkBand=add=>{ band3={x0:e.clientX,y0:e.clientY,x1:e.clientX,y1:e.clientY,add,active:false,canvas,getCam};
       if(ghost3)ghost3.visible=false; };
     if((tool==='paint'||tool==='erase')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
@@ -7874,7 +7998,7 @@ function mergeMat(P){
 function mergeResult(P,t){ const n=Object.assign({},P.prim);
   n.type=t; n.px=P.pos.px; n.py=P.pos.py; n.pz=P.pos.pz; n.sx=P.size.x; n.sy=P.size.y; n.sz=P.size.z;
   if(P.rot)n.rot=Object.assign({},P.rot); else delete n.rot;
-  if(n.md!=null&&!(TYPES[t]&&TYPES[t].nuke))delete n.md;          // metadata (☢ độ bền) chỉ đi theo đúng loại của nó
+  if(n.md!=null&&!(TYPES[t]&&(TYPES[t].nuke||TYPES[t].enemy)))delete n.md;          // metadata (☢ độ bền) chỉ đi theo đúng loại của nó
   return n; }
 function mergePreviewMark(){
   if(selObjs.length<2||!mergeOpen())return null;
